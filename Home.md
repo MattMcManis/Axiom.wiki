@@ -107,24 +107,24 @@ Order of Operations
 │     ├── FFprobe Path
 │     ├── Ready Halts
 │     ├── Ready Check
-│     │     │
-│     │     ├── FFprobe Metadata
-│     │     ├── Generate FFmpeg Args
-│     │     │     ├── Args
-│     │     │     └── Args Sorted
-│     │     │
-│     │     ├── Generate FFmpeg Batch Args
-│     │     │     ├── Args
-│     │     │     └── Args Sorted
-│     │     │
-│     │     └── Open Script View
-│     │           ├── Write FFmpeg Args to TextBox
-│     │           └── Sort Button
-│     │                 └── Inline 
-│     │                 │     └── Remove Linebreaks
-│     │                 └── Sort
-│     │                       └── Add Linebreaks
-│     │       
+│     │
+│     ├── FFprobe Metadata
+│     ├── Generate FFmpeg Args
+│     │     ├── Args
+│     │     └── Args Sorted
+│     │
+│     ├── Generate FFmpeg Batch Args
+│     │     ├── Args
+│     │     └── Args Sorted
+│     │
+│     └── Open Script View
+│     │     ├── Write FFmpeg Args to TextBox
+│     │     └── Sort Button
+│     │           └── Inline 
+│     │           │     └── Remove Linebreaks
+│     │           └── Sort
+│     │                 └── Add Linebreaks
+│     │
 │     ├── Write Log
 │     └── Reset	
 </pre>
