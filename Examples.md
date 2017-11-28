@@ -10,6 +10,9 @@
   * [Screenshot](#video-screenshot)
   * [Image Sequence](#video-image-sequence)
   * [Batch](#video-batch)
+- [Image](#image)
+  * [Screenshot](#screenshot)
+  * [Sequence](#image-sequence)
 - [Audio](#audio)
   * [MP3](#audio-to-mp3)
   * [M4A](#audio-to-m4a)
@@ -217,7 +220,37 @@ output.mp3
 ```
 <br />
 
-## Video Screenshot
+## Video Batch
+```
+cd /d "C:\Input\" 
+
+&& for %f in (*.avi) do 
+
+ffmpeg -y -i 
+
+"C:\Input\%~f" 
+
+-vcodec libx264 
+-preset slow -crf 16
+-vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
+-map 0:v:0? -map_chapters 0 
+
+-scodec mov_text 
+-map 0:s? 
+
+-acodec aac 
+-b:a 320k 
+-map 0:a? 
+
+-map_metadata 0 
+
+"C:\Output\%~nf.mp4"
+```
+<br />
+
+
+# Image
+## Screenshot
 #### JPG  
 ```
 ffmpeg -y -i 
@@ -250,7 +283,7 @@ output.png
 ```
 <br />
 
-## Video Image Sequence
+## Image Sequence
 ```
 ffmpeg -y -i 
 
@@ -265,35 +298,6 @@ input.mp4
 image-%03d.jpg
 ```
 <br />
-
-## Video Batch
-```
-cd /d "C:\Input\" 
-
-&& for %f in (*.avi) do 
-
-ffmpeg -y -i 
-
-"C:\Input\%~f" 
-
--vcodec libx264 
--preset slow -crf 16
--vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
--map 0:v:0? -map_chapters 0 
-
--scodec mov_text 
--map 0:s? 
-
--acodec aac 
--b:a 320k 
--map 0:a? 
-
--map_metadata 0 
-
-"C:\Output\%~nf.mp4"
-```
-<br />
-
 
 # Audio
 ## Audio to MP3
