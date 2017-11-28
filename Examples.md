@@ -1,10 +1,11 @@
 - [Video](#video)
+  * [CRF](#video-crf)
+  * [One-Pass](#video-one-pass)
+  * [Two-Pass](#video-two-pass)
   * [MP4 x264](#video-to-mp4-x264)
   * [HEVC x265](#video-to-hevc-x265)
   * [WEBM](#video-to-webm)
   * [OGV](#video-to-ogv)
-  * [One-Pass](#video-one-pass)
-  * [Two-Pass](#video-two-pass)
   * [MP3](#video-to-mp3)
   * [Screenshot](#video-screenshot)
   * [Image Sequence](#video-image-sequence)
@@ -18,6 +19,94 @@
   * [Batch](#audio-batch)
 
 # Video
+## Video CRF
+```
+ffmpeg -y -i 
+
+input.avi 
+
+-vcodec libx264 
+-preset slow -crf 16 -pix_fmt yuv420p -qcomp 0.8 
+-vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
+-map 0:v? -map_chapters 0 
+
+-scodec copy 
+-map 0:s? 
+
+-acodec ac3 
+-b:a 320k 
+-map 0:a? 
+
+-map_metadata 0 
+ 
+output.mkv
+```
+<br />
+
+## Video One-Pass
+```
+ffmpeg -y -i 
+
+input.avi 
+
+-vcodec libx264 
+-preset medium -b:v 3M -maxrate 3M -pix_fmt yuv420p -qcomp 0.8 
+-vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
+-map 0:v? -map_chapters 0 
+
+-scodec copy 
+-map 0:s? 
+
+-acodec ac3 
+-b:a 320k 
+-map 0:a? 
+
+-map_metadata 0 
+
+output.mkv
+```
+<br />
+
+## Video Two-Pass
+```
+ffmpeg -y -i 
+
+input.avi 
+
+-vcodec libx264 
+-preset medium -b:v 3M -pix_fmt yuv420p 
+-vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
+-pass 1 
+
+-sn -an  
+
+output.mkv 
+
+&& 
+
+ffmpeg -y -i 
+
+input.avi  
+
+-vcodec libx264 
+-preset medium -b:v 3M -pix_fmt yuv420p 
+-vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
+-map 0:v? -map_chapters 0 
+-pass 2 
+
+-scodec copy 
+-map 0:s? 
+
+-acodec ac3 
+-b:a 320k 
+-map 0:a? 
+
+-map_metadata 0 
+
+output.mkv
+```
+<br />
+
 ## Video to MP4 x264
 ```
 ffmpeg -y -i 
@@ -92,7 +181,7 @@ output.webm
 ```
 ffmpeg -y -i 
 
-input.mkv 
+input.mp4 
 
 -vcodec libtheora -q:v 10 -pix_fmt yuv420p 
 -map 0:v? -map_chapters 0 
@@ -108,75 +197,13 @@ output.ogv
 ```
 <br />
 
-## Video One-Pass
-```
-ffmpeg -y -i 
 
-input.mp4 
-
--vcodec libx264 
--preset medium -b:v 3M -maxrate 3M -pix_fmt yuv420p -qcomp 0.8 
--vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
--map 0:v? -map_chapters 0 
-
--scodec copy 
--map 0:s? 
-
--acodec ac3 
--b:a 320k 
--map 0:a? 
-
--map_metadata 0 
-
-output.mkv
-```
-<br />
-
-## Video Two-Pass
-```
-ffmpeg -y -i 
-
-input.mp4 
-
--vcodec libx264 
--preset medium -b:v 3M -pix_fmt yuv420p 
--vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
--pass 1 
-
--sn -an  
-
-output.mkv 
-
-&& 
-
-ffmpeg -y -i 
-
-input.mp4  
-
--vcodec libx264 
--preset medium -b:v 3M -pix_fmt yuv420p 
--vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
--map 0:v? -map_chapters 0 
--pass 2 
-
--scodec copy 
--map 0:s? 
-
--acodec ac3 
--b:a 320k 
--map 0:a? 
-
--map_metadata 0 
-
-output.mkv
-```
-<br />
 
 ## Video to MP3
 ```
 ffmpeg -y -i 
 
-input.mkv 
+input.mp4 
 -vn -sn 
 
 -acodec libmp3lame 
