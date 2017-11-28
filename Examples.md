@@ -19,6 +19,8 @@ input.mp4
 
 output.webm
 ```
+<br />
+
 ## Video to MP4 x264
 ```
 ffmpeg -y -i 
@@ -41,6 +43,7 @@ input.avi
 
 output.mp4
 ```
+<br />
 
 ## Video to HEVC x265
 ```
@@ -64,6 +67,7 @@ input.mp4
 
 output.mkv
 ```
+<br />
 
 ## Video Two-Pass
 ```
@@ -103,6 +107,7 @@ input.mp4
 
 output.mkv
 ```
+<br />
 
 ## Video to MP3
 ```
@@ -119,8 +124,10 @@ input.mkv
 
 output.mp3
 ```
+<br />
 
 ## Video Screenshot
+#### JPG  
 ```
 ffmpeg -y -i 
 
@@ -136,6 +143,22 @@ input.mp4
 output.jpg
 ```
 
+#### PNG   
+```
+ffmpeg -y -i 
+
+input.mp4 
+
+-vframes 1 
+-sn 
+-an 
+
+-ss 00:08:32.000 
+
+output.png
+```
+<br />
+
 ## Video Image Sequence
 ```
 ffmpeg -y -i 
@@ -149,6 +172,7 @@ input.mp4
 
 image-%03d.jpg
 ```
+<br />
 
 # Audio
 ## Audio to MP3
@@ -165,19 +189,47 @@ input.flac
 output.mp3
 ```
 
-## Audio to OGG (VBR)
+#### VBR  
+`-ac 2 -ar 44100 -q:a 0 -joint_stereo 1`  
+<br />
+
+
+## Audio to M4A
+```
+ffmpeg -y -i 
+
+input.mp3
+
+-acodec aac 
+-b:a 320k -ar 44100 -ac 2 
+
+-map_metadata 0 
+
+output.m4a
+```
+
+#### VBR
+`-ac 2 -q:a 2 -ar 44100`  
+<br />
+
+## Audio to OGG
 ```
 ffmpeg -y -i 
 
 input.mp3
 
 -acodec libopus 
--ac 2 -vbr on -compression_level 10 -b:a 256k 
+-ac 2 -b:a 320k 
 
 -map_metadata 0 
 
 output.ogg
 ```
+
+#### VBR  
+`-ac 2 -vbr on -compression_level 10 -b:a 256k`  
+<br />
+
 
 ## Audio to FLAC
 ```
@@ -191,6 +243,7 @@ input.wav
 
 output.flac
 ```
+<br />
 
 ## Audio to Apple Lossless
 ```
