@@ -254,6 +254,7 @@ output.png
 ffmpeg -y -i 
 
 input.mp4 
+
 -q:v 2 
 -sn 
 -an 
