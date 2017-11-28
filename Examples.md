@@ -1,26 +1,20 @@
+- [Video](#video)
+  * [MP4 x264](#video-to-mp4-x264)
+  * [HEVC x265](#video-to-hevc-x265)
+  * [WEBM](#video-to-webm)
+  * [OGV](#video-to-ogv)
+  * [Two-Pass](#video-two-pass)
+  * [MP3](#video-to-mp3)
+  * [Screenshot](#video-screenshot)
+  * [Image Sequence](#video-image-sequence)
+- [Audio](#audio)
+  * [MP3](#audio-to-mp3)
+  * [M4A](#audio-to-m4a)
+  * [OGG](#audio-to-ogg)
+  * [FLAC](#audio-to-flac)
+  * [Apple Lossless](#audio-to-apple-lossless)
+
 # Video
-## Video to WEBM
-```
-ffmpeg -y -i 
-
-input.mp4 
-
--vcodec libvpx 
--quality good -cpu-used 0 -b:v 2M -crf 12 -pix_fmt yuv420p 
--movflags faststart 
--map 0:v:0? -map_chapters -1 
--sn 
-
--acodec libvorbis 
--ac 2 -ar 44100 -q:a 6 
--map 0:a:0? 
-
--map_metadata 0 
-
-output.webm
-```
-<br />
-
 ## Video to MP4 x264
 ```
 ffmpeg -y -i 
@@ -66,6 +60,48 @@ input.mp4
 -map_metadata 0 
 
 output.mkv
+```
+<br />
+
+## Video to WEBM
+```
+ffmpeg -y -i 
+
+input.mp4 
+
+-vcodec libvpx 
+-quality good -cpu-used 0 -b:v 2M -crf 12 -pix_fmt yuv420p 
+-movflags faststart 
+-map 0:v:0? -map_chapters -1 
+-sn 
+
+-acodec libvorbis 
+-ac 2 -ar 44100 -q:a 6 
+-map 0:a:0? 
+
+-map_metadata 0 
+
+output.webm
+```
+<br />
+
+## Video to OGV
+```
+ffmpeg -y -i 
+
+input.mkv 
+
+-vcodec libtheora -q:v 10 -pix_fmt yuv420p 
+-map 0:v? -map_chapters 0 
+-sn 
+
+-acodec libvorbis 
+-q:a 9 
+-map 0:a? 
+
+-map_metadata 0 
+
+output.ogv
 ```
 <br />
 
