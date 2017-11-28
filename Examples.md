@@ -7,12 +7,14 @@
   * [MP3](#video-to-mp3)
   * [Screenshot](#video-screenshot)
   * [Image Sequence](#video-image-sequence)
+  * [Batch](#video-batch)
 - [Audio](#audio)
   * [MP3](#audio-to-mp3)
   * [M4A](#audio-to-m4a)
   * [OGG](#audio-to-ogg)
   * [FLAC](#audio-to-flac)
   * [Apple Lossless](#audio-to-apple-lossless)
+  * [Batch](#audio-batch)
 
 # Video
 ## Video to MP4 x264
@@ -210,6 +212,35 @@ image-%03d.jpg
 ```
 <br />
 
+## Video Batch
+```
+cd /d "C:\Input\" 
+
+&& for %f in (*.avi) do 
+
+ffmpeg -y -i 
+
+"C:\Input\%~f" 
+
+-vcodec libx264 
+-preset slow -crf 16
+-vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
+-map 0:v:0? -map_chapters 0 
+
+-scodec mov_text 
+-map 0:s? 
+
+-acodec aac 
+-b:a 320k 
+-map 0:a? 
+
+-map_metadata 0 
+
+"C:\Output\%~nf.mp4"
+```
+<br />
+
+
 # Audio
 ## Audio to MP3
 ```
@@ -292,4 +323,24 @@ input.flac
 -map_metadata 0 
 
 output.m4a
+```
+<br />
+
+## Audio Batch
+```
+cd /d "C:\Input\" 
+
+&& for %f in (*.wav) do 
+
+ffmpeg -y -i 
+
+"C:\Input\%~f" 
+
+-acodec libmp3lame 
+-ac 2 -ar 44100 -b:a 320k -joint_stereo 1 
+-map 0:a:0? 
+
+-map_metadata 0 -id3v2_version 3 
+
+"C:\Output\%~nf.mp3"
 ```
