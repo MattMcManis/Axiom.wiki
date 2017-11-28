@@ -1,0 +1,206 @@
+# Video
+## Video to WEBM
+```
+ffmpeg -y -i 
+
+input.mp4 
+
+-vcodec libvpx 
+-quality good -cpu-used 0 -b:v 2M -crf 12 -pix_fmt yuv420p 
+-movflags faststart 
+-map 0:v:0? -map_chapters -1 
+-sn 
+
+-acodec libvorbis 
+-ac 2 -ar 44100 -q:a 6 
+-map 0:a:0? 
+
+-map_metadata 0 
+
+output.webm
+```
+## Video to MP4 x264
+```
+ffmpeg -y -i 
+
+input.avi 
+
+-vcodec libx264 
+-preset slow -crf 16 -pix_fmt yuv420p -qcomp 0.8 
+-vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
+-map 0:v:0? -map_chapters 0 
+
+-scodec mov_text 
+-map 0:s? 
+
+-acodec ac3 
+-b:a 320k 
+-map 0:a? 
+
+-map_metadata 0 
+
+output.mp4
+```
+
+## Video to HEVC x265
+```
+ffmpeg -y -i 
+
+input.mp4 
+
+-vcodec libx265 
+-preset slow -crf 20 -x265-params crf=20 -pix_fmt yuv420p 
+-vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
+-map 0:v? -map_chapters 0 
+
+-scodec copy 
+-map 0:s? 
+
+-acodec aac 
+-b:a 400k 
+-map 0:a? 
+
+-map_metadata 0 
+
+output.mkv
+```
+
+## Video Two-Pass
+```
+ffmpeg -y -i 
+
+input.mp4 
+
+-vcodec libx264 
+-preset medium -b:v 3M -pix_fmt yuv420p 
+-vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
+-pass 1 
+
+-sn -an  
+
+output.mkv 
+
+&& 
+
+ffmpeg -y -i 
+
+input.mp4  
+
+-vcodec libx264 
+-preset medium -b:v 3M -pix_fmt yuv420p 
+-vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
+-map 0:v? -map_chapters 0 
+-pass 2 
+
+-scodec copy 
+-map 0:s? 
+
+-acodec ac3 
+-b:a 320k 
+-map 0:a? 
+
+-map_metadata 0 
+
+output.mkv
+```
+
+## Video to MP3
+```
+ffmpeg -y -i 
+
+input.mkv 
+-vn -sn 
+
+-acodec libmp3lame 
+-ac 2 -ar 44100 -b:a 320k -joint_stereo 1 
+-map 0:a:0? 
+
+-map_metadata 0 -id3v2_version 3 
+
+output.mp3
+```
+
+## Video Screenshot
+```
+ffmpeg -y -i 
+
+input.mp4 
+
+-q:v 2 
+-vframes 1 
+-sn 
+-an 
+
+-ss 00:08:32.000 
+
+output.jpg
+```
+
+## Video Image Sequence
+```
+ffmpeg -y -i 
+
+input.mp4 
+-q:v 2 
+-sn 
+-an 
+
+-ss 00:00:00.000 -to 00:00:30.000 
+
+image-%03d.jpg
+```
+
+# Audio
+## Audio to MP3
+```
+ffmpeg -y -i 
+
+input.flac 
+
+-acodec libmp3lame 
+-ac 2 -ar 44100 -b:a 320k -joint_stereo 1 
+
+-map_metadata 0 -id3v2_version 3 
+
+output.mp3
+```
+
+## Audio to OGG (VBR)
+```
+ffmpeg -y -i 
+
+input.mp3
+
+-acodec libopus 
+-ac 2 -vbr on -compression_level 10 -b:a 256k 
+
+-map_metadata 0 
+
+output.ogg
+```
+
+## Audio to FLAC
+```
+ffmpeg -y -i 
+
+input.wav
+
+-acodec flac 
+
+-map_metadata 0 
+
+output.flac
+```
+
+## Audio to Apple Lossless
+```
+ffmpeg -y -i 
+
+input.flac 
+
+-acodec alac 
+
+-map_metadata 0 
+
+output.m4a
+```
