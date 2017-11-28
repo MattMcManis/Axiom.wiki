@@ -28,7 +28,7 @@ ffmpeg -y -i
 
 input.avi 
 
--vcodec libx264 
+-c:v libx264 
 -preset slow -crf 16 -pix_fmt yuv420p -qcomp 0.8 
 -vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
 -map 0:v? -map_chapters 0 
@@ -36,7 +36,7 @@ input.avi
 -scodec copy 
 -map 0:s? 
 
--acodec ac3 
+-c:a ac3 
 -b:a 320k 
 -map 0:a? 
 
@@ -52,7 +52,7 @@ ffmpeg -y -i
 
 input.avi 
 
--vcodec libx264 
+-c:v libx264 
 -preset medium -b:v 3M -maxrate 3M -pix_fmt yuv420p -qcomp 0.8 
 -vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
 -map 0:v? -map_chapters 0 
@@ -60,7 +60,7 @@ input.avi
 -scodec copy 
 -map 0:s? 
 
--acodec ac3 
+-c:a ac3 
 -b:a 320k 
 -map 0:a? 
 
@@ -76,14 +76,16 @@ ffmpeg -y -i
 
 input.avi 
 
--vcodec libx264 
+-c:v libx264 
 -preset medium -b:v 3M -pix_fmt yuv420p 
 -vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
 -pass 1 
 
 -sn -an  
 
-output.mkv 
+-f matroska 
+
+NUL
 
 && 
 
@@ -91,7 +93,7 @@ ffmpeg -y -i
 
 input.avi  
 
--vcodec libx264 
+-c:v libx264 
 -preset medium -b:v 3M -pix_fmt yuv420p 
 -vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
 -map 0:v? -map_chapters 0 
@@ -100,7 +102,7 @@ input.avi
 -scodec copy 
 -map 0:s? 
 
--acodec ac3 
+-c:a ac3 
 -b:a 320k 
 -map 0:a? 
 
@@ -116,7 +118,7 @@ ffmpeg -y -i
 
 input.avi 
 
--vcodec libx264 
+-c:v libx264 
 -preset slow -crf 16 -pix_fmt yuv420p -qcomp 0.8 
 -vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
 -map 0:v:0? -map_chapters 0 
@@ -124,7 +126,7 @@ input.avi
 -scodec mov_text 
 -map 0:s? 
 
--acodec ac3 
+-c:a ac3 
 -b:a 320k 
 -map 0:a? 
 
@@ -140,7 +142,7 @@ ffmpeg -y -i
 
 input.mp4 
 
--vcodec libx265 
+-c:v libx265 
 -preset slow -crf 20 -x265-params crf=20 -pix_fmt yuv420p 
 -vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
 -map 0:v? -map_chapters 0 
@@ -148,7 +150,7 @@ input.mp4
 -scodec copy 
 -map 0:s? 
 
--acodec aac 
+-c:a aac 
 -b:a 400k 
 -map 0:a? 
 
@@ -164,13 +166,13 @@ ffmpeg -y -i
 
 input.mp4 
 
--vcodec libvpx 
+-c:v libvpx 
 -quality good -cpu-used 0 -b:v 2M -crf 12 -pix_fmt yuv420p 
 -movflags faststart 
 -map 0:v:0? -map_chapters -1 
 -sn 
 
--acodec libvorbis 
+-c:a libvorbis 
 -ac 2 -ar 44100 -q:a 6 
 -map 0:a:0? 
 
@@ -186,11 +188,11 @@ ffmpeg -y -i
 
 input.mp4 
 
--vcodec libtheora -q:v 10 -pix_fmt yuv420p 
+-c:v libtheora -q:v 10 -pix_fmt yuv420p 
 -map 0:v? -map_chapters 0 
 -sn 
 
--acodec libvorbis 
+-c:a libvorbis 
 -q:a 9 
 -map 0:a? 
 
@@ -210,7 +212,7 @@ input.mp4
 
 -vn -sn 
 
--acodec libmp3lame 
+-c:a libmp3lame 
 -ac 2 -ar 44100 -b:a 320k -joint_stereo 1 
 -map 0:a:0? 
 
@@ -230,7 +232,7 @@ ffmpeg -y -i
 
 "C:\Input\%~f" 
 
--vcodec libx264 
+-c:v libx264 
 -preset slow -crf 16
 -vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
 -map 0:v:0? -map_chapters 0 
@@ -238,7 +240,7 @@ ffmpeg -y -i
 -scodec mov_text 
 -map 0:s? 
 
--acodec aac 
+-c:a aac 
 -b:a 320k 
 -map 0:a? 
 
@@ -306,7 +308,7 @@ ffmpeg -y -i
 
 input.flac 
 
--acodec libmp3lame 
+-c:a libmp3lame 
 -ac 2 -ar 44100 -b:a 320k -joint_stereo 1 
 
 -map_metadata 0 -id3v2_version 3 
@@ -327,7 +329,7 @@ ffmpeg -y -i
 
 input.mp3
 
--acodec aac 
+-c:a aac 
 -b:a 320k -ar 44100 -ac 2 
 
 -map_metadata 0 
@@ -347,7 +349,7 @@ ffmpeg -y -i
 
 input.mp3
 
--acodec libopus 
+-c:a libopus 
 -ac 2 -b:a 320k 
 
 -map_metadata 0 
@@ -368,7 +370,7 @@ ffmpeg -y -i
 
 input.wav
 
--acodec flac 
+-c:a flac 
 
 -map_metadata 0 
 
@@ -382,7 +384,7 @@ ffmpeg -y -i
 
 input.flac 
 
--acodec alac 
+-c:a alac 
 
 -map_metadata 0 
 
@@ -400,7 +402,7 @@ ffmpeg -y -i
 
 "C:\Input\%~f" 
 
--acodec libmp3lame 
+-c:a libmp3lame 
 -ac 2 -ar 44100 -b:a 320k -joint_stereo 1 
 -map 0:a:0? 
 
