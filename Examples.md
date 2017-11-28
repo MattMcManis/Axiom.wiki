@@ -3,6 +3,7 @@
   * [HEVC x265](#video-to-hevc-x265)
   * [WEBM](#video-to-webm)
   * [OGV](#video-to-ogv)
+  * [One-Pass](#video-one-pass)
   * [Two-Pass](#video-two-pass)
   * [MP3](#video-to-mp3)
   * [Screenshot](#video-screenshot)
@@ -107,6 +108,29 @@ output.ogv
 ```
 <br />
 
+## Video One-Pass
+```
+ffmpeg -y -i 
+
+input.mp4 
+
+-vcodec libx264 
+-preset medium -b:v 3M -maxrate 3M -pix_fmt yuv420p -qcomp 0.8 
+-vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
+-map 0:v? -map_chapters 0 
+
+-scodec copy 
+-map 0:s? 
+
+-acodec ac3 
+-b:a 320k 
+-map 0:a? 
+
+-map_metadata 0 
+
+output.mkv
+```
+<br />
 ## Video Two-Pass
 ```
 ffmpeg -y -i 
