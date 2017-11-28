@@ -311,7 +311,9 @@ output.mp3
 ```
 
 #### VBR  
-`-ac 2 -ar 44100 -q:a 0 -joint_stereo 1`  
+```
+-ac 2 -ar 44100 -q:a 0 -joint_stereo 1
+```  
 <br />
 
 
@@ -330,7 +332,9 @@ output.m4a
 ```
 
 #### VBR
-`-ac 2 -q:a 2 -ar 44100`  
+```
+-ac 2 -q:a 2 -ar 44100
+```   
 <br />
 
 ## Audio to OGG
@@ -348,7 +352,9 @@ output.ogg
 ```
 
 #### VBR  
-`-ac 2 -vbr on -compression_level 10 -b:a 256k`  
+```
+-ac 2 -vbr on -compression_level 10 -b:a 256k
+```    
 <br />
 
 
