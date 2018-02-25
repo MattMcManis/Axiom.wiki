@@ -173,7 +173,7 @@ input.mp4
 -sn 
 
 -c:a libvorbis 
--ac 2 -ar 44100 -q:a 6 
+-rematrix_maxval 1.0 -ac 2 -ar 44100 -q:a 6 
 -map 0:a:0? 
 
 -map_metadata 0 
