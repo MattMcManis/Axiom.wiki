@@ -37,7 +37,6 @@ Order of Operations
 │     ├── Ready Halts
 │     ├── Ready Check
 │     │
-│     ├── Start Background Worker
 │     └── FFprobe Metadata
 │     │     ├── Video Entry Type
 │     │     ├── Audio Entry Type
