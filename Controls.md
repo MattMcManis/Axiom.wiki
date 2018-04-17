@@ -29,6 +29,7 @@
 │     │     └── Sequence  
 │     │
 │     ├── Video Codec
+│     │     ├── None
 │     │     ├── x264 
 │     │     ├── x265
 │     │     ├── mpeg4
@@ -38,6 +39,7 @@
 │     │     └── Copy
 │     │
 │     ├── Audio Codec
+│     │     ├── None
 │     │     ├── AAC
 │     │     ├── AC3
 │     │     ├── Vorbis 
@@ -45,6 +47,15 @@
 │     │     ├── LAME
 │     │     ├── FLAC
 │     │     ├── PCM
+│     │     └── Copy 
+│     │
+│     ├── Subtitle Codec
+│     │     ├── None
+│     │     ├── AC3
+│     │     ├── mov_text 
+│     │     ├── ASS
+│     │     ├── SSA
+│     │     ├── SRT
 │     │     └── Copy 
 │     
 └── Video
