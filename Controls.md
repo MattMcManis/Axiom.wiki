@@ -5,7 +5,7 @@
 │
 └── Output Path  
 │
-└── Format 
+└── Format Tab
 │     ├── Container
 │     │     ├── webm 
 │     │     ├── mp4 
@@ -53,17 +53,8 @@
 │     │     ├── FLAC
 │     │     ├── PCM
 │     │     └── Copy 
-│     │
-│     ├── Subtitle Codec
-│     │     ├── None
-│     │     ├── AC3
-│     │     ├── mov_text 
-│     │     ├── ASS
-│     │     ├── SSA
-│     │     ├── SRT
-│     │     └── Copy 
 │     
-└── Video
+└── Video Tab
 │     ├── Quality
 │     │     ├── Auto
 │     │     ├── Lossless
@@ -99,7 +90,7 @@
 │           ├── 60
 │           └── Custom
 │     
-└── Audio
+└── Audio Tab
 │     ├── Quality
 │     │     ├── 640
 │     │     ├── 510
@@ -218,11 +209,6 @@
 │     │     ├── Xbox 360
 │     │     ├── Xbox One
 │     │     └── Debug
-│     │
-│     ├── Subtitles
-│     │     ├── none
-│     │     ├── all
-│     │     └── 1-8
 │     │     
 │     ├── Optimize
 │     │     ├── None
@@ -249,8 +235,23 @@
 │           ├── Very Fast
 │           ├── Super Fast
 │           └── Ultra Fast
+│    
+└── Subtitles Tab
+│     ├── Subtitle Codec
+│     │     ├── None
+│     │     ├── AC3
+│     │     ├── mov_text 
+│     │     ├── ASS
+│     │     ├── SSA
+│     │     ├── SRT
+│     │     └── Copy 
+│     │ 
+│     ├── Stream
+│     ├── none
+│     ├── all
+│     └── 1-8
 │     
-└── Settings
+└── Settings Tab
 │     ├── FFmpeg Path
 │     ├── FFprobe Path
 │     ├── FFplay Path
