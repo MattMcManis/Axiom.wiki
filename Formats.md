@@ -60,7 +60,7 @@
 <br />
 
 ## MPG
-#### MPEG
+#### Video
 * MPEG-2
 * MPEG-4
 #### Audio
@@ -82,7 +82,7 @@
 <br />
 
 ## M2V
-#### MPEG
+#### Video
 * MPEG-2
 #### Audio
 * None
