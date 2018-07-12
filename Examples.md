@@ -33,7 +33,7 @@ input.avi
 -vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
 -map 0:v? -map_chapters 0 
 
--scodec copy 
+-c:s copy 
 -map 0:s? 
 
 -c:a ac3 
@@ -57,7 +57,7 @@ input.avi
 -vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
 -map 0:v? -map_chapters 0 
 
--scodec copy 
+-c:s copy 
 -map 0:s? 
 
 -c:a ac3 
@@ -99,7 +99,7 @@ input.avi
 -map 0:v? -map_chapters 0 
 -pass 2 
 
--scodec copy 
+-c:s copy 
 -map 0:s? 
 
 -c:a ac3 
@@ -123,7 +123,7 @@ input.avi
 -vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
 -map 0:v:0? -map_chapters 0 
 
--scodec mov_text 
+-c:s mov_text 
 -map 0:s? 
 
 -c:a ac3 
@@ -147,7 +147,7 @@ input.mp4
 -vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
 -map 0:v? -map_chapters 0 
 
--scodec copy 
+-c:s copy 
 -map 0:s? 
 
 -c:a aac 
@@ -237,7 +237,7 @@ ffmpeg -y -i
 -vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
 -map 0:v:0? -map_chapters 0 
 
--scodec mov_text 
+-c:s mov_text 
 -map 0:s? 
 
 -c:a aac 
@@ -259,6 +259,8 @@ ffmpeg -y -i
 
 input.mp4 
 
+-c:v mjpeg
+-pix_fmt yuvj444p 
 -q:v 2 
 -vframes 1 
 -sn 
@@ -275,6 +277,8 @@ ffmpeg -y -i
 
 input.mp4 
 
+-c:v png 
+-pix_fmt rgb24 
 -vframes 1 
 -sn 
 -an 
@@ -291,7 +295,9 @@ ffmpeg -y -i
 
 input.mp4 
 
--q:v 2 
+-c:v mjpeg 
+-q:v 4 
+-pix_fmt yuvj444p 
 -sn 
 -an 
 
