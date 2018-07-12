@@ -25,12 +25,35 @@
 │     │     ├── png  
 │     │     └── webp  
 │     │
-│     ├── Media Type
+│     └── Media Type
 │     │     ├── Video 
 │     │     ├── Audio
 │     │     ├── Image 
 │     │     └── Sequence  
 │     │
+│     └── Encoding Speed
+│     │     ├── Placebo
+│     │     ├── Very Slow
+│     │     ├── Slower
+│     │     ├── Slow
+│     │     ├── Medium
+│     │     ├── Fast
+│     │     ├── Faster
+│     │     ├── Very Fast
+│     │     ├── Super Fast
+│     │     └── Ultra Fast
+│     │
+│     └── Cut
+│          ├── Enable
+│          ├── No
+│          └── Yes
+│              ├── Start Time
+│              ├── End Time
+│              ├── Start Frame
+│              └── End Frame
+│     
+│     
+└── Video Tab
 │     ├── Video Codec
 │     │     ├── None
 │     │     ├── x264 
@@ -43,18 +66,6 @@
 │     │     ├── Theora
 │     │     └── Copy
 │     │
-│     ├── Audio Codec
-│     │     ├── None
-│     │     ├── AAC
-│     │     ├── AC3
-│     │     ├── Vorbis 
-│     │     ├── Opus
-│     │     ├── LAME
-│     │     ├── FLAC
-│     │     ├── PCM
-│     │     └── Copy 
-│     
-└── Video Tab
 │     ├── Quality
 │     │     ├── Auto
 │     │     ├── Lossless
@@ -65,32 +76,111 @@
 │     │     ├── Sub
 │     │     └── Custom
 │     │
+│     ├── CRF
+│     │
 │     ├── Bitrate
 │     │
-│     ├── CRF
+│     ├── Minrate
+│     │
+│     ├── Maxrate
+│     │
+│     ├── Bufsize
 │     │
 │     ├── Encoding Pass
 │     │     ├── CRF
 │     │     ├── 1 Pass
 │     │     └── 2 Pass
 │     │
+│     └── Pixel Format
+│     │
 │     └── FPS
-│           ├── auto
-│           ├── ntsc
-│           ├── pal
-│           ├── film
-│           ├── 23.976
-│           ├── 24
-│           ├── 25
-│           ├── 29.97
-│           ├── 30
-│           ├── 48
-│           ├── 50
-│           ├── 59.94
-│           ├── 60
-│           └── Custom
+│     │     ├── auto
+│     │     ├── ntsc
+│     │     ├── pal
+│     │     ├── film
+│     │     ├── 23.976
+│     │     ├── 24
+│     │     ├── 25
+│     │     ├── 29.97
+│     │     ├── 30
+│     │     ├── 48
+│     │     ├── 50
+│     │     ├── 59.94
+│     │     ├── 60
+│     │     └── Custom
+│     │     
+│     ├── Optimize
+│     │     ├── None
+│     │     ├── Custom
+│     │     ├── Web
+│     │     ├── PC HD
+│     │     ├── PC SD
+│     │     ├── Blu-ray
+│     │     ├── Animation
+│     │     ├── Windows
+│     │     ├── Apple
+│     │     ├── Android
+│     │     ├── PS3
+│     │     ├── PS4
+│     │     ├── Xbox 360
+│     │     └── Xbox One
+│     │     
+│     └── Size
+│           ├── Aspect
+│           │     ├── Source
+│           │     ├── 8K
+│           │     ├── 4K
+│           │     ├── 4K UHD
+│           │     ├── 2K
+│           │     ├── 1440p
+│           │     ├── 1200p
+│           │     ├── 1080p
+│           │     ├── 720p
+│           │     ├── 480p
+│           │     ├── 320p
+│           │     ├── 240p
+│           │     └── Custom
+│           │
+│           ├── Width
+│           │
+│           ├── Hight
+│           │
+│           ├── Scaling
+│           │
+│           ├── Crop
+│           │     ├── Width
+│           │     ├── Height
+│           │     ├── X
+│           │     ├── Y
+│           │     ├── Clear
+│           │     └── Set
+│           │
+│           └── Crop Clear
+│     
 │     
 └── Audio Tab
+│     ├── Audio Codec
+│     │     ├── None
+│     │     ├── AAC
+│     │     ├── AC3
+│     │     ├── Vorbis 
+│     │     ├── Opus
+│     │     ├── LAME
+│     │     ├── FLAC
+│     │     ├── PCM
+│     │     └── Copy 
+│     └── Stream
+│     │     ├── none
+│     │     ├── all
+│     │     └── 1-8
+│     │
+│     └── Channel
+│     │     ├── Layout
+│     │     ├── Source
+│     │     ├── Stereo
+│     │     ├── Joint Stereo
+│     │     └── Mono
+│     │
 │     ├── Quality
 │     │     ├── 640
 │     │     ├── 510
@@ -128,114 +218,20 @@
 │     │     └── 96k
 │     │
 │     └── Bit Depth
-│           ├── auto
-│           ├── 8
-│           ├── 16
-│           ├── 24
-│           ├── 32
-│           └── 64
-│     
-└── Channel
-│     ├── Layout
-│     │     ├── Source
-│     │     ├── Stereo
-│     │     ├── Joint Stereo
-│     │     └── Mono
+│     │     ├── auto
+│     │     ├── 8
+│     │     ├── 16
+│     │     ├── 24
+│     │     ├── 32
+│     │     └── 64
 │     │
 │     ├── Hard Limiter
 │     │     └── 0.00-1
 │     │
-│     ├── Volume
-│     │     └── 0-100+
-│     │
-│     └── Stream
-│           ├── none
-│           ├── all
-│           └── 1-8
-│     
-└── Size
-│     ├── Aspect
-│     │     ├── Source
-│     │     ├── 8K
-│     │     ├── 4K
-│     │     ├── 4K UHD
-│     │     ├── 2K
-│     │     ├── 1440p
-│     │     ├── 1200p
-│     │     ├── 1080p
-│     │     ├── 720p
-│     │     ├── 480p
-│     │     ├── 320p
-│     │     ├── 240p
-│     │     └── Custom
-│     │
-│     ├── Width
-│     │
-│     ├── Hight
-│     │
-│     ├── Crop
-│     │     ├── Width
-│     │     ├── Height
-│     │     ├── X
-│     │     ├── Y
-│     │     ├── Clear
-│     │     └── Set
-│     │
-│     └── Crop Clear
-│     
-└── Cut
-│     ├── Enable
-│     │     ├── No
-│     │     └── Yes
-│     │
-│     ├── Start Time
-│     ├── End Time
-│     ├── Start Frame
-│     └── End Frame
-│     
-└── Options
-│     ├── Preset
-│     │     ├── DVD
-│     │     ├── Blu-ray
-│     │     ├── HD Video
-│     │     ├── SD Video
-│     │     ├── HTML5
-│     │     ├── Windows Phone
-│     │     ├── Android
-│     │     ├── iOS
-│     │     ├── iTunes
-│     │     ├── PS3
-│     │     ├── PS4
-│     │     ├── Xbox 360
-│     │     ├── Xbox One
-│     │     └── Debug
-│     │     
-│     ├── Optimize
-│     │     ├── None
-│     │     ├── Advanced
-│     │     ├── Web
-│     │     ├── DVD
-│     │     ├── Blu-ray
-│     │     ├── Windows
-│     │     ├── Apple
-│     │     ├── Android
-│     │     ├── PS3
-│     │     ├── PS4
-│     │     ├── Xbox 360
-│     │     └── Xbox One
-│     │     
-│     └── Encoding Speed
-│           ├── Placebo
-│           ├── Very Slow
-│           ├── Slower
-│           ├── Slow
-│           ├── Medium
-│           ├── Fast
-│           ├── Faster
-│           ├── Very Fast
-│           ├── Super Fast
-│           └── Ultra Fast
+│     └── Volume
+│           └── 0-100+
 │    
+│     
 └── Subtitles Tab
 │     ├── Subtitle Codec
 │     │     ├── None
@@ -250,6 +246,12 @@
 │     ├── none
 │     ├── all
 │     └── 1-8
+│     
+│     
+└── Filters Tab
+│     ├── Video
+│     └── Audio
+│     
 │     
 └── Settings Tab
 │     ├── FFmpeg Path
@@ -282,6 +284,23 @@
 └── File Properties
 │
 └── Play File
+│
+├── Preset
+│    ├── Default
+│    ├── DVD
+│    ├── Blu-ray
+│    ├── HD Video
+│    ├── SD Video
+│    ├── HTML5
+│    ├── Android
+│    ├── iOS
+│    ├── iTunes
+│    ├── MP3 HQ
+│    ├── PS3
+│    ├── PS4
+│    ├── Xbox 360
+│    ├── Xbox One
+│    └── Debug
 │   
 └── Script
 │     ├── Save
