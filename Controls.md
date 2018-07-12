@@ -250,20 +250,25 @@
 │           ├── Super Fast
 │           └── Ultra Fast
 │     
+└── Settings
+│     ├── FFmpeg Path
+│     ├── FFprobe Path
+│     ├── FFplay Path
+│     ├── Log Path
+│     ├── Threads
+│     ├── Theme
+│     ├── Reset
+│     └── Delete
+│
 └── Info
 │
 └── Website
 │
 └── Update
 │
-└── Configure
-│     ├── FFmpeg Path
-│     ├── FFprobe Path
-│     ├── Log Path
-│     ├── Threads
-│     ├── Theme
-│     ├── Reset
-│     └── Delete
+└── Keep FFmpeg Window
+│
+└── Auto Sort Script
 │
 └── Debug Console
 │
@@ -283,6 +288,10 @@
 │     ├── Sort
 │     ├── Run
 │     └── Maximize
+│ 
+└── Preview
+│     └── FFplay
 │  
 └── Convert
+      └── FFmpeg
 ```
