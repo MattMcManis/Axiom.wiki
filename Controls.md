@@ -238,7 +238,7 @@
 │     │     ├── Xbox 360
 │     │     └── Xbox One
 │     │     
-│     └── Render Speed
+│     └── Encoding Speed
 │           ├── Placebo
 │           ├── Very Slow
 │           ├── Slower
