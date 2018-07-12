@@ -37,6 +37,7 @@
 * x265
 * VP8
 * VP9
+* AV1
 * Theora
 #### Audio
 * AAC
@@ -53,6 +54,35 @@
 * Theora
 #### Audio
 * Vorbis
+<br />
+
+## MPG
+#### MPEG
+* MPEG-2
+* MPEG-4
+#### Audio
+* AAC
+* AC3
+* LAME
+* PCM
+<br />
+
+## AVI
+#### Video
+* MPEG-2
+* MPEG-4
+#### Audio
+* AAC
+* AC3
+* LAME
+* PCM
+<br />
+
+## M2V
+#### MPEG
+* MPEG-2
+#### Audio
+* None
 <br />
 
 # Audio
