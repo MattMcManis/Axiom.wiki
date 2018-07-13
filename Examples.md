@@ -4,6 +4,7 @@
   * [Two-Pass](#video-two-pass)
   * [MP4 x264](#video-to-mp4-x264)
   * [HEVC x265](#video-to-hevc-x265)
+  * [AV1](#video-to-av1)
   * [WEBM](#video-to-webm)
   * [OGV](#video-to-ogv)
   * [MP3](#video-to-mp3)
@@ -24,9 +25,9 @@
 # Video
 ## Video CRF
 ```
-ffmpeg -y -i 
+ffmpeg
 
-input.avi 
+-i input.avi 
 
 -c:v libx264 
 -preset slow -crf 16 -pix_fmt yuv420p -qcomp 0.8 
@@ -48,9 +49,9 @@ output.mkv
 
 ## Video One-Pass
 ```
-ffmpeg -y -i 
+ffmpeg
 
-input.avi 
+-i input.avi 
 
 -c:v libx264 
 -preset medium -b:v 3M -maxrate 3M -pix_fmt yuv420p -qcomp 0.8 
@@ -72,9 +73,9 @@ output.mkv
 
 ## Video Two-Pass
 ```
-ffmpeg -y -i 
+ffmpeg
 
-input.avi 
+-i input.avi 
 
 -c:v libx264 
 -preset medium -b:v 3M -pix_fmt yuv420p 
@@ -89,9 +90,9 @@ NUL
 
 && 
 
-ffmpeg -y -i 
+ffmpeg
 
-input.avi  
+-i input.avi  
 
 -c:v libx264 
 -preset medium -b:v 3M -pix_fmt yuv420p 
@@ -114,9 +115,9 @@ output.mkv
 
 ## Video to MP4 x264
 ```
-ffmpeg -y -i 
+ffmpeg
 
-input.avi 
+-i input.avi 
 
 -c:v libx264 
 -preset slow -crf 16 -pix_fmt yuv420p -qcomp 0.8 
@@ -138,13 +139,36 @@ output.mp4
 
 ## Video to HEVC x265
 ```
-ffmpeg -y -i 
+ffmpeg
 
-input.mp4 
+-i input.mp4 
 
 -c:v libx265 
--preset slow -crf 20 -x265-params crf=20 -pix_fmt yuv420p 
+-preset slow -x265-params crf=20 -pix_fmt yuv420p 
 -vf scale=trunc(iw/2)*2:trunc(ih/2)*2 
+-map 0:v? -map_chapters 0 
+
+-c:s copy 
+-map 0:s? 
+
+-c:a aac 
+-b:a 400k 
+-map 0:a? 
+
+-map_metadata 0 
+
+output.mkv
+```
+<br />
+
+## Video to AV1
+```
+ffmpeg
+
+-i input.mp4 
+
+-c:v libaom-av1 -strict experimental 
+-cpu-used 1 -crf 16 -pix_fmt yuv420p 
 -map 0:v? -map_chapters 0 
 
 -c:s copy 
@@ -162,9 +186,9 @@ output.mkv
 
 ## Video to WEBM
 ```
-ffmpeg -y -i 
+ffmpeg
 
-input.mp4 
+-i input.mp4 
 
 -c:v libvpx 
 -quality good -cpu-used 0 -b:v 2M -crf 12 -pix_fmt yuv420p 
@@ -184,9 +208,9 @@ output.webm
 
 ## Video to OGV
 ```
-ffmpeg -y -i 
+ffmpeg
 
-input.mp4 
+-i input.mp4 
 
 -c:v libtheora -q:v 10 -pix_fmt yuv420p 
 -map 0:v? -map_chapters 0 
@@ -206,9 +230,9 @@ output.ogv
 
 ## Video to MP3
 ```
-ffmpeg -y -i 
+ffmpeg
 
-input.mp4 
+-i input.mp4 
 
 -vn -sn 
 
@@ -228,7 +252,7 @@ cd /d "C:\Input\"
 
 && for %f in (*.avi) do 
 
-ffmpeg -y -i 
+ffmpeg
 
 "C:\Input\%~f" 
 
@@ -255,9 +279,9 @@ ffmpeg -y -i
 ## Screenshot
 #### JPG  
 ```
-ffmpeg -y -i 
+ffmpeg
 
-input.mp4 
+-i input.mp4 
 
 -c:v mjpeg
 -pix_fmt yuvj444p 
@@ -273,9 +297,9 @@ output.jpg
 
 #### PNG   
 ```
-ffmpeg -y -i 
+ffmpeg
 
-input.mp4 
+-i input.mp4 
 
 -c:v png 
 -pix_fmt rgb24 
@@ -291,9 +315,9 @@ output.png
 
 ## Image Sequence
 ```
-ffmpeg -y -i 
+ffmpeg
 
-input.mp4 
+-i input.mp4 
 
 -c:v mjpeg 
 -q:v 4 
@@ -310,9 +334,9 @@ image-%03d.jpg
 # Audio
 ## Audio to MP3
 ```
-ffmpeg -y -i 
+ffmpeg
 
-input.flac 
+-i input.flac 
 
 -c:a libmp3lame 
 -ac 2 -ar 44100 -b:a 320k -joint_stereo 1 
@@ -331,9 +355,9 @@ output.mp3
 
 ## Audio to M4A
 ```
-ffmpeg -y -i 
+ffmpeg
 
-input.mp3
+-i input.mp3
 
 -c:a aac 
 -b:a 320k -ar 44100 -ac 2 
@@ -351,9 +375,9 @@ output.m4a
 
 ## Audio to OGG
 ```
-ffmpeg -y -i 
+ffmpeg
 
-input.mp3
+-i input.mp3
 
 -c:a libopus 
 -ac 2 -b:a 320k 
@@ -372,9 +396,9 @@ output.ogg
 
 ## Audio to FLAC
 ```
-ffmpeg -y -i 
+ffmpeg
 
-input.wav
+-i input.wav
 
 -c:a flac 
 
@@ -386,9 +410,9 @@ output.flac
 
 ## Audio to Apple Lossless
 ```
-ffmpeg -y -i 
+ffmpeg
 
-input.flac 
+-i input.flac 
 
 -c:a alac 
 
@@ -404,7 +428,7 @@ cd /d "C:\Input\"
 
 && for %f in (*.wav) do 
 
-ffmpeg -y -i 
+ffmpeg
 
 "C:\Input\%~f" 
 
