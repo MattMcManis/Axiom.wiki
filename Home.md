@@ -1,19 +1,26 @@
 ## Axiom Program Design
 Order of Operations
 
-<pre>
+```
 └── Initialize  
+│     ├── ViewModel DataContext
+│     ├── Start Log Console  
 │     ├── Current Version  
 │     ├── Current Build Phase  
-│     ├── Start Log Console  
+│     ├── Load Theme
 │     ├── Detect System Info  
 │     ├── Set Control Defaults  
 │     └── Load Saved Settings  
 │  
-└── Configure Button  
+└── Window Loaded  
+│     ├── Set Control Defaults  
+│     └── Check for Updates
+│  
+└── Settings Tab  
 │     ├── Load Saved Settings  
 │     ├── ComboBox Set FFmpeg Path  
 │     ├── ComboBox Set FFprobe Path  
+│     ├── ComboBox Set FFplay Path 
 │     ├── ComboBox Set Log Path  
 │     ├── ComboBox Set Threads  
 │     ├── ComboBox Set Theme  
@@ -30,10 +37,15 @@ Order of Operations
 │          ├── Extract zip and Overwrite current exe
 │          └── Relaunch Axiom
 │  
+└── Preview Button
+│     ├── Generate FFplay Args
+│     └── Run FFplay
+│
 └── Convert Button
 │     ├── Keep CMD Window Open Check
 │     ├── Batch Extension Check
 │     ├── FFprobe Path
+│     ├── Script Edit Check
 │     ├── Ready Halts
 │     ├── Ready Check
 │     │
@@ -126,4 +138,4 @@ Order of Operations
 │     │
 │     ├── Write Log
 │     └── Reset	
-</pre>
+```
