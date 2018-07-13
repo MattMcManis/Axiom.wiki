@@ -9,7 +9,6 @@ Order of Operations
 │     ├── Current Build Phase  
 │     ├── Load Theme
 │     ├── Detect System Info  
-│     ├── Set Control Defaults  
 │     └── Load Saved Settings  
 │  
 └── Window Loaded  
