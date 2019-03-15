@@ -7,7 +7,7 @@
   * [MPG](#mpg)
   * [AVI](#avi)
   * [M2V](#m2v)
-- [Audio](#audio-4)
+- [Audio](#audio-7)
   * [MP3](#mp3)
   * [M4A](#m4a)
   * [OGG](#ogg)
@@ -41,6 +41,7 @@
 * VP8
 * VP9
 * AV1
+* FFV1
 * Theora
 #### Audio
 * AAC
@@ -89,6 +90,7 @@
 <br />
 
 # Audio
+
 ## MP3
 * LAME
 <br />
