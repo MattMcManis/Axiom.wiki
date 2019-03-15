@@ -306,8 +306,7 @@
 │     ├── Save
 │     ├── Copy
 │     ├── Sort
-│     ├── Run
-│     └── Maximize
+│     └── Run
 │ 
 └── Preview
 │     └── FFplay
