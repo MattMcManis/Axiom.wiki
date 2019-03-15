@@ -1,19 +1,22 @@
+## Format
 ```
 └── Container (ComboBox)
-│     └── SelectionChanged Event
-│           │
-│           └── Format Controls (Class)
-│                 │
-│                 └── SetControls (Method)
-│                       └── Load 
-│                             └── Media Type
-│                             └── Video Codec
-│                             └── Audio Codec
-│                             └── Subtitle Codec
-│                               └── Item Sources
-│                               └── Selected Item
-│
-│
+      └── SelectionChanged Event
+            │
+            └── Format Controls (Class)
+                  │
+                  └── SetControls (Method)
+                        └── Load 
+                              └── Media Type
+                              └── Video Codec
+                              └── Audio Codec
+                              └── Subtitle Codec
+                                └── Item Sources
+                                └── Selected Item
+```
+
+## Codec
+```
 └── Video/Subtitle/Audio Codec (ComboBox)
       └── SelectionChanged Event
             │
