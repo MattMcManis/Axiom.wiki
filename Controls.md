@@ -92,6 +92,9 @@
 │     │     └── 2 Pass
 │     │
 │     └── Pixel Format
+│     │     └── rgb24 
+│     │     └── yuv420p 
+│     │     └── yuv444p 
 │     │
 │     └── FPS
 │     │     ├── auto
