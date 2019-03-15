@@ -27,7 +27,7 @@
                               └── Pass
                               └── Optimize
                               └── Channel
-                              └── Samplerate
+                              └── Sample Rate
                               └── Bit Depth
                                 └── Item Sources
                                 └── Selected Items
