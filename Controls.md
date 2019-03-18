@@ -129,7 +129,7 @@
 │     │     └── Xbox One
 │     │     
 │     └── Size
-│           ├── Aspect
+│           ├── Scale
 │           │     ├── Source
 │           │     ├── 8K
 │           │     ├── 4K
@@ -146,9 +146,14 @@
 │           │
 │           ├── Width
 │           │
-│           ├── Hight
+│           ├── Height
 │           │
-│           ├── Scaling
+│           ├── Aspect Ratio
+│           │     ├── 1:1
+│           │     ├── 4:3
+│           │     └── 16:9
+│           │
+│           ├── Scaling Algorithm
 │           │
 │           ├── Crop
 │           │     ├── Width
