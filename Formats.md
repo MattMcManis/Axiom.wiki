@@ -41,6 +41,7 @@
 * VP9
 * AV1
 * FFV1
+* HuffYUV
 * Theora
 #### Audio
 * AAC
