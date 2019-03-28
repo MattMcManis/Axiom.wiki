@@ -1,3 +1,9 @@
+### v0.0
+![](https://raw.githubusercontent.com/MattMcManis/Axiom/master/images/versions/axiom_v0.0.1.0-alpha.png) 
+
+### v0.1
+![](https://raw.githubusercontent.com/MattMcManis/Axiom/master/images/versions/axiom_v0.1.0.0-alpha.png) 
+
 ### v0.2
 ![](https://raw.githubusercontent.com/MattMcManis/Axiom/master/images/versions/axiom_v0.2.6.0-alpha.png) 
 
