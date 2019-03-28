@@ -1,3 +1,5 @@
+[Changelog](https://github.com/MattMcManis/Axiom/blob/master/CHANGELOG.md)
+
 ### v0.0
 ![](https://raw.githubusercontent.com/MattMcManis/Axiom/master/images/versions/axiom_v0.0.1.0-alpha.png) 
 
