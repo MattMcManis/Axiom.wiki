@@ -32,7 +32,6 @@
 │     │     └── Sequence  
 │     │
 │     └── Cut
-│     │    ├── Enable
 │     │    ├── No
 │     │    └── Yes
 │     │        ├── Start Time
