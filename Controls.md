@@ -31,27 +31,18 @@
 │     │     ├── Image 
 │     │     └── Sequence  
 │     │
-│     └── Encoding Speed
-│     │     ├── Placebo
-│     │     ├── Very Slow
-│     │     ├── Slower
-│     │     ├── Slow
-│     │     ├── Medium
-│     │     ├── Fast
-│     │     ├── Faster
-│     │     ├── Very Fast
-│     │     ├── Super Fast
-│     │     └── Ultra Fast
-│     │
 │     └── Cut
-│          ├── Enable
-│          ├── No
-│          └── Yes
-│              ├── Start Time
-│              ├── End Time
-│              ├── Start Frame
-│              └── End Frame
-│     
+│     │    ├── Enable
+│     │    ├── No
+│     │    └── Yes
+│     │        ├── Start Time
+│     │        ├── End Time
+│     │        ├── Start Frame
+│     │        └── End Frame
+│     │
+│     └── YouTube Download
+│          ├── Mode
+│          └── Quality
 │     
 └── Video Tab
 │     ├── Video Codec
@@ -65,6 +56,20 @@
 │     │     ├── AV1
 │     │     ├── Theora
 │     │     └── Copy
+│     │
+│     └── Encoding Speed
+│     │     ├── Placebo
+│     │     ├── Very Slow
+│     │     ├── Slower
+│     │     ├── Slow
+│     │     ├── Medium
+│     │     ├── Fast
+│     │     ├── Faster
+│     │     ├── Very Fast
+│     │     ├── Super Fast
+│     │     └── Ultra Fast
+│     │
+│     └── HW Acceleration
 │     │
 │     ├── Quality
 │     │     ├── Auto
@@ -110,6 +115,13 @@
 │     │     ├── 50
 │     │     ├── 59.94
 │     │     ├── 60
+│     │     └── Custom
+│     │
+│     ├── Speed
+│     │     ├── auto
+│     │     ├── 10%
+│     │     ├── -
+│     │     ├── 500%
 │     │     └── Custom
 │     │     
 │     ├── Optimize
