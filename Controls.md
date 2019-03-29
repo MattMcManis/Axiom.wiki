@@ -222,6 +222,8 @@
 │     │     ├── on
 │     │     └── off
 │     │
+│     ├── Compression Level
+│     │
 │     ├── Sample Rate
 │     │     ├── auto
 │     │     ├── 8k
