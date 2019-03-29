@@ -311,21 +311,6 @@
 └── Play File
 │
 ├── Preset
-│    ├── Default
-│    ├── DVD
-│    ├── Blu-ray
-│    ├── HD Video
-│    ├── SD Video
-│    ├── HTML5
-│    ├── Android
-│    ├── iOS
-│    ├── iTunes
-│    ├── MP3 HQ
-│    ├── PS3
-│    ├── PS4
-│    ├── Xbox 360
-│    ├── Xbox One
-│    └── Debug
 │   
 └── Script
 │     ├── Save
