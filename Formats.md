@@ -29,8 +29,9 @@
 * x264
 * x265
 #### Audio
-* AAC
 * AC3
+* AAC
+* DTS
 <br />
 
 ## MKV
@@ -44,8 +45,9 @@
 * HuffYUV
 * Theora
 #### Audio
-* AAC
 * AC3
+* AAC
+* DTS
 * Vorbis
 * Opus
 * LAME
@@ -65,8 +67,9 @@
 * MPEG-2
 * MPEG-4
 #### Audio
-* AAC
 * AC3
+* AAC
+* DTS
 * LAME
 * PCM
 <br />
@@ -76,8 +79,9 @@
 * MPEG-2
 * MPEG-4
 #### Audio
-* AAC
 * AC3
+* AAC
+* DTS
 * LAME
 * PCM
 <br />
