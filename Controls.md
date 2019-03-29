@@ -54,6 +54,8 @@
 │     │     ├── VP8
 │     │     ├── VP9
 │     │     ├── AV1
+│     │     ├── FFV1
+│     │     ├── HuffYUV
 │     │     ├── Theora
 │     │     └── Copy
 │     │
@@ -183,6 +185,7 @@
 │     │     ├── None
 │     │     ├── AAC
 │     │     ├── AC3
+│     │     ├── DTS
 │     │     ├── Vorbis 
 │     │     ├── Opus
 │     │     ├── LAME
