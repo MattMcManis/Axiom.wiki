@@ -24,8 +24,5 @@
 ### v1.1
 ![](https://raw.githubusercontent.com/MattMcManis/Axiom/master/images/versions/axiom_v1.1.3.0-alpha.png) 
 
-### v1.2
-![](https://raw.githubusercontent.com/MattMcManis/Axiom/master/images/versions/axiom_v1.2.7.0-alpha.png) 
-
 ### v1.6
 ![](https://raw.githubusercontent.com/MattMcManis/Axiom/master/images/versions/axiom_v1.6.1.0-alpha.png) 
