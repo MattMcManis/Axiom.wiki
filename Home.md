@@ -102,6 +102,10 @@ Order of Operations
 │     │     └── Batch
 │     │           ├── 1-Pass / CRF
 │     │           └── 2-Pass
+│     │
+│     ├── Generate YouTube Download Args
+│     │     ├── Args
+│     │     └── Args Sorted
 │     │      
 │     ├── FFmpeg Convert
 │     │     └── Remove Linebreaks
@@ -124,6 +128,10 @@ Order of Operations
 │     │     └── Args Sorted
 │     │
 │     ├── Generate FFmpeg Batch Args
+│     │     ├── Args
+│     │     └── Args Sorted
+│     │
+│     ├── Generate YouTube Download Args
 │     │     ├── Args
 │     │     └── Args Sorted
 │     │
