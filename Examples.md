@@ -426,7 +426,7 @@ output.m4a
 ```
 cd /d "C:\Input\" 
 
-&& for %f in (*.wav) do 
+&& for %f in (*.wav) do (
 
 ffmpeg
 
@@ -439,4 +439,5 @@ ffmpeg
 -map_metadata 0 -id3v2_version 3 
 
 "C:\Output\%~nf.mp3"
+)
 ```
