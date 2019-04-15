@@ -250,7 +250,7 @@ output.mp3
 ```
 cd /d "C:\Input\" 
 
-&& for %f in (*.avi) do 
+&& for %f in (*.avi) do (
 
 ffmpeg
 
@@ -271,6 +271,7 @@ ffmpeg
 -map_metadata 0 
 
 "C:\Output\%~nf.mp4"
+)
 ```
 <br />
 
