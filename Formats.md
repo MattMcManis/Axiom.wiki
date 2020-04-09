@@ -105,8 +105,8 @@
 <br />
 
 ## OGG
-* Vorbis
-* Opus
+* VORBIS
+* OPUS
 <br />
 
 ## FLAC
