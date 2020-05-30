@@ -278,10 +278,15 @@
 │     
 │     
 └── Settings Tab
+│     ├── Presets
 │     ├── FFmpeg Path
 │     ├── FFprobe Path
 │     ├── FFplay Path
+│     ├── youtube-dl Path
+│     ├── Log Enable/Disable
 │     ├── Log Path
+│     ├── Config File Location
+│     ├── Shell
 │     ├── Threads
 │     ├── Theme
 │     ├── Reset
