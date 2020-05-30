@@ -7,7 +7,7 @@
 └── Container (ComboBox)
       └── SelectionChanged Event
             │
-            └── FormatControls (Class)
+            └── Format Controls (Class)
                   │
                   └── SetControls (Method)
                         └── Load 
