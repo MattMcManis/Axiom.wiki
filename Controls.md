@@ -287,10 +287,12 @@
 │     ├── Log Path
 │     ├── Config File Location
 │     ├── Shell
+│     ├── Process Priority
 │     ├── Threads
+│     ├── Output File Overwrite
 │     ├── Theme
-│     ├── Reset
-│     └── Delete
+│     ├── Updates Auto Check
+│     └── Reset Settings
 │
 └── Info
 │
