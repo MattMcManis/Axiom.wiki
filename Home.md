@@ -64,9 +64,9 @@
 │     │     │     ├── Speed  
 │     │     │     ├── Video Quality  
 │     │     │     ├── FPS  
-│     │     │     ├── Video Filter  
 │     │     │     ├── Images  
 │     │     │     ├── Optimize  
+│     │     │     ├── Video Filter  
 │     │     │     ├── Video Stream Maps  
 │     │     │     │
 │     │     │     ├── Subtitle Codec  
