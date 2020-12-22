@@ -1,11 +1,12 @@
 ## Axiom Program Design
 
 ```
-└── Initialize  
+└── Initialize Main Window
 │     ├── ViewModel DataContext
 │     ├── Start Log Console  
 │     ├── Current Version  
 │     ├── Current Build Phase  
+│     ├── Read axiom.conf
 │     ├── Load Theme
 │     ├── Detect System Info  
 │     └── Load Saved Settings  
@@ -144,4 +145,7 @@
 │     │
 │     ├── Write Log
 │     └── Reset	
+│
+└── Window Closing
+      └── Save axiom.conf
 ```
